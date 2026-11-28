@@ -3,7 +3,7 @@ entries:
   adminer:
   - apiVersion: v2
     appVersion: 5.3.0
-    created: "2026-11-28T19:34:17.647218128+01:00"
+    created: "2026-11-28T19:38:43.052885823+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -24,7 +24,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 5.3.0
-    created: "2026-11-28T19:34:17.64502934+01:00"
+    created: "2026-11-28T19:38:43.050764733+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -46,7 +46,7 @@ entries:
   cryptpad:
   - apiVersion: v2
     appVersion: 2024.6.0
-    created: "2026-11-28T19:34:17.64938798+01:00"
+    created: "2026-11-28T19:38:43.055107601+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -68,8 +68,30 @@ entries:
     version: "0.1"
   delistd:
   - apiVersion: v2
+    appVersion: 2.7.9
+    created: "2026-11-28T19:38:43.060745944+01:00"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts
+      version: 3.1.0
+    description: Self-hosted GDPR/erasure request automation (delistd) - sends data
+      deletion requests to brokers on your behalf
+    digest: 5eb90b07c89eac5b4aaf2e7cfbfef139802c641c7296e29540a1c5a146f3407a
+    home: https://github.com/drumandbytes/delistd
+    keywords:
+    - gdpr
+    - erasure
+    - privacy
+    name: delistd
+    sources:
+    - https://github.com/drumandbytes/delistd
+    type: application
+    urls:
+    - delistd-0.0.2.tgz
+    version: 0.0.2
+  - apiVersion: v2
     appVersion: 2.2.0
-    created: "2026-11-28T19:34:17.653300867+01:00"
+    created: "2026-11-28T19:38:43.057440297+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -92,7 +114,7 @@ entries:
   dispatcharr:
   - apiVersion: v2
     appVersion: 0.18.1
-    created: "2026-11-28T19:34:17.660012625+01:00"
+    created: "2026-11-28T19:38:43.068209272+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -113,7 +135,7 @@ entries:
     version: 0.0.3
   - apiVersion: v2
     appVersion: 0.18.1
-    created: "2026-11-28T19:34:17.657833144+01:00"
+    created: "2026-11-28T19:38:43.065385677+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -134,7 +156,7 @@ entries:
     version: 0.0.2
   - apiVersion: v2
     appVersion: 0.18.1
-    created: "2026-11-28T19:34:17.655686264+01:00"
+    created: "2026-11-28T19:38:43.06305766+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -156,7 +178,7 @@ entries:
   ghostfolio:
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.748638168+01:00"
+    created: "2026-11-28T19:38:43.164929809+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -188,7 +210,7 @@ entries:
     version: 0.1.8
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.737667895+01:00"
+    created: "2026-11-28T19:38:43.15001253+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -220,7 +242,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.727106228+01:00"
+    created: "2026-11-28T19:38:43.137424361+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -252,7 +274,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.715950751+01:00"
+    created: "2026-11-28T19:38:43.124577407+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -284,7 +306,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.704598894+01:00"
+    created: "2026-11-28T19:38:43.112616752+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -316,7 +338,7 @@ entries:
     version: 0.1.4
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.69293937+01:00"
+    created: "2026-11-28T19:38:43.101337292+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -348,7 +370,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.682466561+01:00"
+    created: "2026-11-28T19:38:43.090326705+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -380,7 +402,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 2.110.0
-    created: "2026-11-28T19:34:17.671454231+01:00"
+    created: "2026-11-28T19:38:43.079184462+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -413,7 +435,7 @@ entries:
   jellyfin:
   - apiVersion: v2
     appVersion: 10.9.7
-    created: "2026-11-28T19:34:17.752961434+01:00"
+    created: "2026-11-28T19:38:43.169327169+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -434,7 +456,7 @@ entries:
     version: "0.2"
   - apiVersion: v2
     appVersion: 10.9.7
-    created: "2026-11-28T19:34:17.750843518+01:00"
+    created: "2026-11-28T19:38:43.167177155+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -456,7 +478,7 @@ entries:
   maintainerr:
   - apiVersion: v2
     appVersion: 3.24.0
-    created: "2026-11-28T19:34:17.755610144+01:00"
+    created: "2026-11-28T19:38:43.171613237+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -481,7 +503,7 @@ entries:
   notifiarr:
   - apiVersion: v2
     appVersion: v0.8.1
-    created: "2026-11-28T19:34:17.760366839+01:00"
+    created: "2026-11-28T19:38:43.176611121+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -504,7 +526,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: v0.8.1
-    created: "2026-11-28T19:34:17.758234387+01:00"
+    created: "2026-11-28T19:38:43.174485052+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -528,7 +550,7 @@ entries:
   rclone:
   - apiVersion: v2
     appVersion: 1.68.1
-    created: "2026-11-28T19:34:17.769712038+01:00"
+    created: "2026-11-28T19:38:43.18740366+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -549,7 +571,7 @@ entries:
     version: 0.2.2
   - apiVersion: v2
     appVersion: 1.67.0
-    created: "2026-11-28T19:34:17.767541503+01:00"
+    created: "2026-11-28T19:38:43.184715749+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -570,7 +592,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 1.67.0
-    created: "2026-11-28T19:34:17.764815468+01:00"
+    created: "2026-11-28T19:38:43.182112386+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -591,7 +613,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 1.67.0
-    created: "2026-11-28T19:34:17.762508969+01:00"
+    created: "2026-11-28T19:38:43.178724477+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -613,7 +635,7 @@ entries:
   recyclarr:
   - apiVersion: v2
     appVersion: v6.0.2
-    created: "2026-11-28T19:34:17.774599871+01:00"
+    created: "2026-11-28T19:38:43.193465965+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -636,7 +658,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: v6.0.2
-    created: "2026-11-28T19:34:17.771878364+01:00"
+    created: "2026-11-28T19:38:43.189962499+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -683,7 +705,7 @@ entries:
   syncthing:
   - apiVersion: v2
     appVersion: 1.27.9
-    created: "2026-11-28T19:34:17.777005275+01:00"
+    created: "2026-11-28T19:38:43.196155609+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -705,7 +727,7 @@ entries:
   upsnap:
   - apiVersion: v2
     appVersion: 4.2.10
-    created: "2026-11-28T19:34:17.783434304+01:00"
+    created: "2026-11-28T19:38:43.204443691+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -726,7 +748,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 4.2.10
-    created: "2026-11-28T19:34:17.781270833+01:00"
+    created: "2026-11-28T19:38:43.200945955+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -747,7 +769,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 4.2.10
-    created: "2026-11-28T19:34:17.779194675+01:00"
+    created: "2026-11-28T19:38:43.198565169+01:00"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -766,4 +788,4 @@ entries:
     urls:
     - upsnap-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-28T19:34:17.642783636+01:00"
+generated: "2026-11-28T19:38:43.047868633+01:00"
