@@ -1,0 +1,144 @@
+# Delistd (https://github.com/drumandbytes/delistd): single-user tool that sends
+# GDPR/erasure requests to data brokers by mail. Distroless static binary, web UI
+# on 8080, one SQLite (WAL) + config + machine-id in /home/nonroot/.eraser.
+#
+# IMPORTANT (upstream docs): the web UI has NO LOGIN. Keep the Service ClusterIP
+# and reach it with `kubectl port-forward` (sends Host: localhost, passes the Host
+# check). Do not expose it through an Ingress without an authenticating proxy;
+# if you must, set DELISTD_ALLOWED_HOSTS (see docs/docker.md).
+
+controllers:
+  main:
+    type: deployment
+    # Never more than 1: one SQLite file, one in-app scheduler.
+    replicas: 1
+    # The old pod must release the volume before the new one mounts it.
+    strategy: Recreate
+    pod:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+    containers:
+      main:
+        image:
+          # -- image repository
+          repository: ghcr.io/drumandbytes/delistd
+          # -- image pull policy
+          pullPolicy: IfNotPresent
+          # -- image tag (pin the exact release, e.g. v2.2.0)
+          tag: v2.2.0
+        # Image default command is `serve --listen 0.0.0.0` (Docker cannot
+        # forward to a container's loopback); the Host check refuses anything
+        # that is not loopback/private/local unless DELISTD_ALLOWED_HOSTS is set.
+        env:
+          # -- timezone for UI/log timestamps
+          TZ: UTC
+          # Only when the chrome sidecar below is enabled:
+          # DELISTD_CHROME_URL: http://localhost:9222
+          # Behind an authenticating reverse proxy, add its hostname, e.g.:
+          # DELISTD_ALLOWED_HOSTS: lan,local,delistd.example.com
+        probes:
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                # /setup answers before AND after the first-run wizard (3xx counts as up)
+                path: /setup
+                port: 8080
+                httpHeaders:
+                  - name: Host
+                    value: localhost
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /setup
+                port: 8080
+                httpHeaders:
+                  - name: Host
+                    value: localhost
+        securityContext:
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+      # -- Optional headless Chromium (DevTools on localhost:9222), needed only
+      # for `fill` and the `mcp` browser tools. Enable together with the
+      # DELISTD_CHROME_URL env above (same pod network). The stock image runs
+      # Chromium as root with --no-sandbox; the container itself is the sandbox
+      # (read-only fs, no capabilities). Never publish port 9222: no auth.
+      chrome:
+        enabled: false
+        image:
+          repository: chromedp/headless-shell
+          pullPolicy: IfNotPresent
+          # Pin tag + digest like upstream compose.yaml
+          tag: "158.0.8127.18@sha256:830fa77e0602cb42e5cb2cbd9237ba27b649ad69d5fb82b54713aac8b7ab4f29"
+        securityContext:
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+          runAsUser: 0
+          runAsNonRoot: false
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            memory: 1Gi
+
+persistence:
+  # Config (config.yaml), history.db (SQLite WAL), machine-id (password key)
+  # and screenshots. Upstream says: no NFS/SMB (POSIX locking). NFSv4 servers
+  # with working lock management (local_lock=none) are acceptable; SQLite
+  # elsewhere on this cluster already runs that way.
+  data:
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    advancedMounts:
+      main:
+        main:
+          - path: /home/nonroot/.eraser
+  # Chromium needs more than the default 64 MB /dev/shm
+  shm:
+    type: emptyDir
+    medium: Memory
+    sizeLimit: 1Gi
+    advancedMounts:
+      main:
+        chrome:
+          - path: /dev/shm
+  tmp:
+    type: emptyDir
+    advancedMounts:
+      main:
+        chrome:
+          - path: /tmp
+
+service:
+  main:
+    # Keep ClusterIP: the UI has no login (see warning above).
+    enabled: true
+    controller: main
+    type: ClusterIP
+    ports:
+      http:
+        port: 8080
+
+ingress:
+  main:
+    enabled: false
