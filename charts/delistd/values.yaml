@@ -29,8 +29,8 @@ controllers:
           repository: ghcr.io/drumandbytes/delistd
           # -- image pull policy
           pullPolicy: IfNotPresent
-          # -- image tag (pin the exact release, e.g. v2.2.0)
-          tag: v2.2.0
+          # -- image tag (pin the exact release, e.g. v2.7.9)
+          tag: v2.7.9
         # Image default command is `serve --listen 0.0.0.0` (Docker cannot
         # forward to a container's loopback); the Host check refuses anything
         # that is not loopback/private/local unless DELISTD_ALLOWED_HOSTS is set.
