@@ -1,0 +1,37 @@
+# Chart wrapper autour de la lib common (bjw-s) pour Cleanuparr.
+# Cleanuparr se configure dans sa web UI (port 11011) ; la config
+# (clients de telechargement + apps *arr) vit dans /config (PVC).
+
+controllers:
+  main:
+    containers:
+      main:
+        image:
+          # -- image repository
+          repository: ghcr.io/cleanuparr/cleanuparr
+          # -- image pull policy
+          pullPolicy: IfNotPresent
+          # -- image tag (defaut: appVersion du chart)
+          tag: 2.11.2
+        env:
+          - name: TZ
+            value: Europe/Paris
+          - name: PUID
+            value: "1000"
+          - name: PGID
+            value: "1000"
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 11011
+
+persistence:
+  config:
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    globalMounts:
+      - path: /config

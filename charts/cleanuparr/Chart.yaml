@@ -1,0 +1,23 @@
+apiVersion: v2
+name: cleanuparr
+description: Tool for automating cleanup of unwanted or blocked files in the *arr applications, with a web UI.
+
+type: application
+
+# Version du chart (bump a chaque changement) + version applicative.
+version: 0.1.0
+appVersion: "2.11.2"
+keywords:
+  - radarr
+  - sonarr
+  - lidarr
+  - deluge
+  - cleanup
+home: https://cleanuparr.github.io/
+icon: https://github.com/Cleanuparr/Cleanuparr/blob/main/src/Cleanuparr.Api.Website/wwwroot/favicon.svg
+sources:
+  - https://github.com/Cleanuparr/Cleanuparr
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts
+    version: 3.1.0

@@ -1,0 +1,64 @@
+# Chart wrapper autour de la lib common (bjw-s) pour onedr0p/exportarr.
+# exportarr ne peut exporter QU'UNE SEULE app par process : un conteneur par
+# app visee (voir l'app k3s pour l'usage reel multi-exporters).
+#
+# Chaque conteneur exportateur attend :
+#   env exporter__run   = sonarr|radarr|lidarr|readarr|prowlarr|bazarr|sabnzbd
+#   env PORT            = port d'ecoute /metrics
+#   env config__url     = URL de l'app visee
+#   env config__auth__apikey = cle API (via valueFrom secretKeyRef, secret
+#       rendu par la lib common depuis .Values.secrets, voir README du repo)
+#   ports service main   = 1 port par exporter, nom = nom de l'app
+#   serviceMonitor.<id>  = serviceName + 1 endpoint par port (lib common)
+
+controllers:
+  main:
+    containers:
+      main:
+        image:
+          # -- image repository
+          repository: ghcr.io/onedr0p/exportarr
+          # -- image pull policy
+          pullPolicy: IfNotPresent
+          # -- image tag (defaut: appVersion du chart)
+          tag: 2.10.2
+        env:
+          - name: exporter__run
+            value: radarr
+          - name: PORT
+            value: "61000"
+          - name: config__url
+            value: http://radarr.media.svc.cluster.local:7878
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /metrics
+                port: 61000
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /metrics
+                port: 61000
+          startup:
+            enabled: false
+
+service:
+  main:
+    controller: main
+    ports:
+      radarr:
+        port: 61000
+
+serviceMonitor:
+  main:
+    enabled: false
+    serviceName: exportarr
+    endpoints:
+      - port: radarr
+        interval: 15m
+        scrapeTimeout: 5m

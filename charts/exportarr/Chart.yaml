@@ -1,0 +1,23 @@
+apiVersion: v2
+name: exportarr
+description: AIO Prometheus Exporter for Sonarr, Radarr, Lidarr, Readarr, Prowlarr and Bazarr. One exporter process per *arr app, packed in a single pod.
+
+type: application
+
+# Version du chart (bump a chaque changement) + version applicative.
+version: 0.1.0
+appVersion: "2.10.2"
+keywords:
+  - prometheus
+  - exporter
+  - radarr
+  - sonarr
+  - lidarr
+  - prowlarr
+home: https://github.com/onedr0p/exportarr
+sources:
+  - https://github.com/onedr0p/exportarr
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts
+    version: 3.1.0
