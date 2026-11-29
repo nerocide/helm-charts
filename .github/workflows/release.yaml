@@ -42,6 +42,20 @@ jobs:
       #       helm dependency update "$dir"
       #     done
 
+      # TEMPORAIRE (debug): le log des etapes ne telecharge pas sans droits
+      # admin sur le repo, donc on materialise les erreurs ici dans le log
+      # public du job. A retirer une fois le run "Release Charts" vert.
+      - name: Debug packaging (temporaire)
+        run: |
+          helm version
+          rc=0
+          for dir in charts/*/; do
+            helm lint "$dir" 2>&1 | tail -2
+            helm package "$dir" -d /tmp/ci-pkg || rc=1
+          done
+          ls -la /tmp/ci-pkg || true
+          exit $rc
+
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.9.0
         with:
