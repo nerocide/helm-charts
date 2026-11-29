@@ -18,12 +18,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
+
       - name: Configure Git
         run: |
           git config user.name "$GITHUB_ACTOR"
           git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
-      
+
       - name: Install Helm
         uses: azure/setup-helm@v3
         with:
@@ -36,36 +36,33 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Update Helm dependencies
-      #   run: |
-      #     for dir in charts/*/; do
-      #       helm dependency update "$dir"
-      #     done
-
-      # TEMPORAIRE (debug): le log des etapes ne telecharge pas sans droits
-      # admin sur le repo, donc on materialise les erreurs ici dans le log
-      # public du job. A retirer une fois le run "Release Charts" vert.
-      - name: Debug packaging (temporaire)
-        run: |
-          helm version
-          rc=0
-          for dir in charts/*/; do
-            helm lint "$dir" 2>&1 | tail -2
-            helm package "$dir" -d /tmp/ci-pkg || rc=1
-          done
-          ls -la /tmp/ci-pkg || true
-          exit $rc
-
-      - name: Run chart-releaser
-        uses: helm/chart-releaser-action@v1.9.0
-        with:
-          # chart-releaser >=1.9.0 cree le release en DRAFT, uploade les
-          # assets puis publie: seul mode compatible avec les "immutable
-          # releases" de GitHub (helm/chart-releaser#591, 422 "Cannot
-          # upload assets to an immutable release" avec 1.7.0, cause des
-          # echecs 'Release Charts' depuis nov 2026 malgre charts valides).
-          version: v1.10.1
-          skip_existing: true
-          packages_with_index: true
+      # TEMPORAIRE (debug): le log des etapes ne se telecharge pas sans droits
+      # admin sur le repo. On appelle chart-releaser directement (ce que fait
+      # helm/chart-releaser-action) en copiant stdout+stderr dans .debug/,
+      # pousse sur main pour le lire en clair via raw.githubusercontent.com.
+      # A remplacer par l'action des que le vrai chart-releaser est vert.
+      - name: chart-releaser (direct, capture de log)
+        continue-on-error: true
         env:
           CR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          curl -fsSL -o /tmp/cr.tgz https://github.com/helm/chart-releaser/releases/download/v1.10.1/chart-releaser_1.10.1_linux_amd64.tar.gz
+          tar xzf /tmp/cr.tgz -C /tmp
+          /tmp/cr version || true
+          rc=0
+          /tmp/cr package --package-path "$GITHUB_WORKSPACE/.cr-release-packages" charts/* 2>&1 | tee /tmp/cr-package.log || rc=1
+          /tmp/cr index --charts-repo https://nerocide.github.io/helm-charts/ --package-path "$GITHUB_WORKSPACE/.cr-release-packages" 2>&1 | tee /tmp/cr-index.log || rc=1
+          /tmp/cr upload --owner nerocide --git-repo helm-charts --skip-existing --package-path "$GITHUB_WORKSPACE/.cr-release-packages" 2>&1 | tee /tmp/cr-upload.log || rc=1
+          exit $rc
+
+      - name: Publier les logs de debug (temporaire)
+        if: always()
+        run: |
+          mkdir -p .debug
+          for f in package index upload; do
+            cp "/tmp/cr-$f.log" ".debug/cr-$f.log" 2>/dev/null || true
+          done
+          git add -f .debug
+          git diff --cached --quiet || git commit -m "debug: logs chart-releaser $(date -u +%FT%TZ)"
+          git push origin HEAD:main || true

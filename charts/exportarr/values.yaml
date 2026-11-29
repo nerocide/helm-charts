@@ -63,4 +63,3 @@ serviceMonitor:
       - port: radarr
         interval: 15m
         scrapeTimeout: 5m
-# (commentaire de test de declenchement)
