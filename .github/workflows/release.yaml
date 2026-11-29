@@ -26,6 +26,13 @@ jobs:
       
       - name: Install Helm
         uses: azure/setup-helm@v3
+        with:
+          # PINNE : le defaut de l'action est flottant et l'upgrade de helm
+          # en cascade (>=4) a casse le packaging de tous les charts sans
+          # deps vendorees (runs "Release Charts" en echec depuis nov 2026).
+          # Les deps sont desormais vendorees (Chart.lock + charts/*.tgz
+          # committes), ce test local est fait avec cette version.
+          version: v3.21.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
