@@ -1,6 +1,7 @@
 # Chart wrapper autour de la lib common (bjw-s) pour onedr0p/exportarr.
 # exportarr ne peut exporter QU'UNE SEULE app par process : un conteneur par
-# app visee (voir l'app k3s pour l'usage reel multi-exporters).
+# app visee (voir l'app k3s pour l'usage reel multi-exporters). Le chart est
+# publie par chart-releaser (voir .github/workflows/release.yaml).
 #
 # Chaque conteneur exportateur attend :
 #   env exporter__run   = sonarr|radarr|lidarr|readarr|prowlarr|bazarr|sabnzbd

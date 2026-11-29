@@ -43,8 +43,14 @@ jobs:
       #     done
 
       - name: Run chart-releaser
-        uses: helm/chart-releaser-action@v1.7.0
+        uses: helm/chart-releaser-action@v1.9.0
         with:
+          # chart-releaser >=1.9.0 cree le release en DRAFT, uploade les
+          # assets puis publie: seul mode compatible avec les "immutable
+          # releases" de GitHub (helm/chart-releaser#591, 422 "Cannot
+          # upload assets to an immutable release" avec 1.7.0, cause des
+          # echecs 'Release Charts' depuis nov 2026 malgre charts valides).
+          version: v1.10.1
           skip_existing: true
           packages_with_index: true
         env:
