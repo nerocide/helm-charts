@@ -1,3 +1,4 @@
+# Chart cleanuparr (ghcr.io/cleanuparr/cleanuparr) base sur la lib common de bjw-s.
 # Chart wrapper autour de la lib common (bjw-s) pour Cleanuparr.
 # Cleanuparr se configure dans sa web UI (port 11011) ; la config
 # (clients de telechargement + apps *arr) vit dans /config (PVC).
