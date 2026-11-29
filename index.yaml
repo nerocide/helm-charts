@@ -43,6 +43,32 @@ entries:
     urls:
     - adminer-0.1.6.tgz
     version: 0.1.6
+  cleanuparr:
+  - apiVersion: v2
+    appVersion: 2.11.2
+    created: "2026-11-29T00:47:58.441051908Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts
+      version: 3.1.0
+    description: Tool for automating cleanup of unwanted or blocked files in the *arr
+      applications, with a web UI.
+    digest: 4f4fe08f883a44277b9f4b2a1e0c1f47707840542f1a6a4914ecf67b5d224cf4
+    home: https://cleanuparr.github.io/
+    icon: https://github.com/Cleanuparr/Cleanuparr/blob/main/src/Cleanuparr.Api.Website/wwwroot/favicon.svg
+    keywords:
+    - radarr
+    - sonarr
+    - lidarr
+    - deluge
+    - cleanup
+    name: cleanuparr
+    sources:
+    - https://github.com/Cleanuparr/Cleanuparr
+    type: application
+    urls:
+    - cleanuparr-0.1.0.tgz
+    version: 0.1.0
   cryptpad:
   - apiVersion: v2
     appVersion: 2024.6.0
@@ -175,6 +201,32 @@ entries:
     urls:
     - dispatcharr-0.0.1.tgz
     version: 0.0.1
+  exportarr:
+  - apiVersion: v2
+    appVersion: 2.10.2
+    created: "2026-11-29T00:47:59.037414393Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts
+      version: 3.1.0
+    description: AIO Prometheus Exporter for Sonarr, Radarr, Lidarr, Readarr, Prowlarr
+      and Bazarr. One exporter process per *arr app, packed in a single pod.
+    digest: be5408fafac4011a22158412a045a27461838f515a5c9a346477cf5ad634abcc
+    home: https://github.com/onedr0p/exportarr
+    keywords:
+    - prometheus
+    - exporter
+    - radarr
+    - sonarr
+    - lidarr
+    - prowlarr
+    name: exportarr
+    sources:
+    - https://github.com/onedr0p/exportarr
+    type: application
+    urls:
+    - exportarr-0.1.0.tgz
+    version: 0.1.0
   ghostfolio:
   - apiVersion: v2
     appVersion: 2.110.0
@@ -788,4 +840,4 @@ entries:
     urls:
     - upsnap-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-28T19:38:43.047868633+01:00"
+generated: "2026-11-29T00:48:00.654483269Z"
